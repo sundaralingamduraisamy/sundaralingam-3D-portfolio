@@ -75,12 +75,14 @@ export function Navbar({ onOpenResume }: { onOpenResume?: () => void }) {
             </a>
           ))}
           <div className="w-px h-6 bg-white/20 mx-2"></div>
-          <button
-            onClick={onOpenResume}
-            className="px-6 py-2 ml-1 mr-1 bg-neonCyan/10 border border-neonCyan/50 text-neonCyan hover:bg-neonCyan hover:text-black hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all rounded-full text-xs font-bold uppercase tracking-widest cursor-pointer"
+          <a
+            href="/assets/resume/Sundaralingam_D_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="px-6 py-2 ml-1 mr-1 bg-neonCyan/10 border border-neonCyan/50 text-neonCyan hover:bg-neonCyan hover:text-black hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all rounded-full text-xs font-bold uppercase tracking-widest cursor-pointer flex items-center justify-center"
           >
             Resume
-          </button>
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -109,15 +111,15 @@ export function Navbar({ onOpenResume }: { onOpenResume?: () => void }) {
             {link.name}
           </a>
         ))}
-        <button
-          onClick={() => {
-            setIsOpen(false);
-            if (onOpenResume) onOpenResume();
-          }}
-          className="px-8 py-3 border border-neonCyan text-neonCyan rounded-sm text-xl uppercase tracking-widest mt-4 cursor-pointer"
+        <a
+          href="/assets/resume/Sundaralingam_D_Resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => setIsOpen(false)}
+          className="px-8 py-3 border border-neonCyan text-neonCyan rounded-sm text-xl uppercase tracking-widest mt-4 cursor-pointer text-center"
         >
           Resume
-        </button>
+        </a>
       </div>
     </nav>
   );
