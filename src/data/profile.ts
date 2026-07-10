@@ -9,7 +9,7 @@ export const profile = {
     degree: 'B.Tech - Computer Science & Business Systems',
     university: 'Dr. N.G.P. Institute of Technology, Coimbatore',
     graduationYear: '2027',
-    cgpa: '8.12 / 10'
+    cgpa: '8.17 / 10'
   },
   links: {
     github: 'https://github.com/sundaralingamduraisamy',
