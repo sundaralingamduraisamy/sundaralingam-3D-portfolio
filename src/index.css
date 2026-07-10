@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  
+  --color-darkbg: #050505;
+  --color-neonBlue: #3b82f6;
+  --color-neonCyan: #06b6d4;
+  --color-neonPink: #d946ef;
+  --color-neonPurple: #8b5cf6;
+}
+
+@layer utilities {
+  .clip-glitch-1 {
+    clip-path: polygon(0 20%, 100% 20%, 100% 21%, 0 21%, 0 50%, 100% 50%, 100% 51%, 0 51%, 0 70%, 100% 70%, 100% 71%, 0 71%);
+  }
+  .clip-glitch-2 {
+    clip-path: polygon(0 15%, 100% 15%, 100% 16%, 0 16%, 0 60%, 100% 60%, 100% 61%, 0 61%, 0 85%, 100% 85%, 100% 86%, 0 86%);
+  }
+}
+@layer base {
+  :root {
+    --bg-color: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --card-bg: rgba(255, 255, 255, 0.45);
+  }
+  
+  .dark {
+    --bg-color: #050505;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(10, 10, 10, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(15, 15, 15, 0.45);
+  }
+  
+  body {
+    @apply bg-[var(--bg-color)] text-[var(--text-primary)] antialiased selection:bg-neonCyan/30 selection:text-neonCyan overflow-x-hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
