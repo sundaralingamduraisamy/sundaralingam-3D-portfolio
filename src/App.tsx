@@ -30,7 +30,7 @@ function MainLayout({
       {/* Navbar sits on top of everything */}
       <div className="fixed top-0 left-0 w-full z-50 pointer-events-none">
         <div className="pointer-events-auto">
-          <Navbar onOpenResume={() => onOpenMedia('assets/resume/Sundaralingam_D_Resume.pdf')} />
+          <Navbar />
         </div>
       </div>
       
