@@ -109,7 +109,7 @@ export function AllProjects({ isOpen, onClose }: { isOpen: boolean; onClose: () 
                 {/* Subtle Hover Gradient */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-neonCyan/5 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6 relative z-20">
                   <div>
                     <div className="flex items-center gap-3 mb-3">
                       <div className="text-neonCyan/70">

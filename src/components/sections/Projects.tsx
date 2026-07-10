@@ -51,7 +51,7 @@ export function Projects({ onOpenArchive, onOpenCaseStudy }: { onOpenArchive?: (
                 0{index + 1}
               </div>
               
-              <div className="flex justify-between items-start mb-8 z-10">
+              <div className="flex justify-between items-start mb-8 relative z-20">
                 <div className="text-neonCyan/70 group-hover:text-neonCyan group-hover:scale-110 transition-all duration-500">
                   {projectIcons[project.id] || <Cpu size={32} />}
                 </div>
