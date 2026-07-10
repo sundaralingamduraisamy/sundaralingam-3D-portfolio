@@ -1,0 +1,16 @@
+{
+  "name": "Sundaralingam D | AI Engineer Portfolio",
+  "short_name": "Sundaralingam AI",
+  "description": "AI Engineer specializing in Agentic AI, RAG Systems, FastAPI, Computer Vision and Enterprise AI Solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
