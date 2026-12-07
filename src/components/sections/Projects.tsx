@@ -1,130 +1,122 @@
 import { motion } from 'framer-motion';
+import { ArrowUpRight, ExternalLink, Layers } from 'lucide-react';
 import { projects, type Project } from '../../data/projects';
 import { SectionTitle } from '../ui/SectionTitle';
 import { TechPill } from '../ui/TechPill';
-import { ExternalLink, Database, Cpu, Network, Lock } from 'lucide-react';
+import { thumbUrl } from '../3d/assets';
 
-function GithubIcon({ size = 24 }: { size?: number }) {
+function RepoIcon({ size = 18 }: { size?: number }) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-  )
+  );
 }
 
-// Map project IDs to specific tech icons
-const projectIcons: Record<string, React.ReactNode> = {
-  'stellantis-rfq': <Database size={32} />,
-  'auto-component': <Cpu size={32} />,
-  'jailbreaker': <Lock size={32} />,
-  'graph-analyzer': <Network size={32} />,
-};
-
-export function Projects({ onOpenArchive, onOpenCaseStudy }: { onOpenArchive?: () => void, onOpenCaseStudy?: (project: Project) => void }) {
-  // Strictly enforce the "Elite 4" rule by only showing featured projects
-  const displayedProjects = projects.filter(p => p.featured);
+export function Projects({ onOpenArchive, onOpenCaseStudy }: { onOpenArchive?: () => void; onOpenCaseStudy?: (project: Project) => void }) {
+  const featured = projects.filter((p) => p.featured);
 
   return (
-    <section id="projects" className="py-12 md:py-16 relative bg-transparent">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col mb-12">
-          <SectionTitle title="Featured Projects" subtitle="03. Elite Engineering" />
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {displayedProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative bg-black/40 backdrop-blur-md border border-white/5 rounded-xl p-8 flex flex-col h-full hover:bg-black/60 hover:border-neonCyan/30 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-500 overflow-hidden"
-            >
-              {/* Glowing Top Border */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-neonCyan/20 to-transparent group-hover:via-neonCyan transition-all duration-500"></div>
-              
-              {/* Cyberpunk Corner Accents */}
-              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-neonCyan/0 group-hover:border-neonCyan/50 rounded-tl-xl transition-all duration-500"></div>
-              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-neonCyan/0 group-hover:border-neonCyan/50 rounded-br-xl transition-all duration-500"></div>
+    <section id="projects" className="py-20 md:py-28 relative">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-12">
+        <SectionTitle title="Selected work" subtitle="03. Projects" intro="Four systems I'm proudest of — each with a full engineering case study covering architecture, trade-offs and results." />
 
-              {/* Watermark Number */}
-              <div className="absolute -right-4 -bottom-6 text-[10rem] font-black font-mono text-white/[0.02] group-hover:text-neonCyan/[0.03] transition-colors duration-500 select-none pointer-events-none z-0">
-                0{index + 1}
-              </div>
-              
-              <div className="flex justify-between items-start mb-8 relative z-20">
-                <div className="text-neonCyan/70 group-hover:text-neonCyan group-hover:scale-110 transition-all duration-500">
-                  {projectIcons[project.id] || <Cpu size={32} />}
-                </div>
-                <div className="flex gap-4">
-                  <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300">
-                    <GithubIcon size={22} />
-                  </a>
-                  {project.demoUrl && (
-                    <a href={project.demoUrl} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-neonCyan hover:scale-110 transition-all duration-300">
-                      <ExternalLink size={22} />
-                    </a>
-                  )}
-                </div>
-              </div>
-              
-              <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-neonCyan transition-colors z-10">
-                {project.title}
-              </h3>
-              
-              <div className="text-gray-400 text-sm mb-8 flex-grow z-10">
-                <p className="mb-6 leading-relaxed text-base">{project.description}</p>
-                
-                <div className="grid grid-cols-1 gap-4">
-                  {project.challenges && (
-                    <div className="bg-white/5 border border-white/5 rounded-md p-4 group-hover:border-white/10 transition-colors">
-                      <strong className="text-neonCyan font-mono text-xs uppercase block mb-2 tracking-wider flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-red-500 rounded-full"></span> Challenge
-                      </strong>
-                      <p className="text-sm leading-relaxed">{project.challenges}</p>
+        <div className="flex flex-col gap-24 md:gap-36">
+          {featured.map((project, index) => {
+            const flip = index % 2 === 1;
+            const img = project.caseStudy?.heroImage;
+            return (
+              <div key={project.id} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                {/* 3D screenshot */}
+                <motion.div
+                  initial={{ opacity: 0, rotateY: flip ? 25 : -25, x: flip ? 60 : -60 }}
+                  whileInView={{ opacity: 1, rotateY: flip ? 8 : -8, x: 0 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
+                  style={{ transformPerspective: 1600 }}
+                  whileHover={{ rotateY: 0, rotateX: 0, scale: 1.02 }}
+                  className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
+                >
+                  <button type="button" onClick={() => onOpenCaseStudy?.(project)} className="group relative block w-full cursor-pointer text-left">
+                    <div className="absolute -inset-6 bg-cobalt/25 blur-3xl rounded-full opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <div className="relative rounded-[22px] border border-white/10 bg-midnight-2 p-2 shadow-[0_50px_100px_-40px_rgba(47,91,255,0.8)]">
+                      <div className="flex items-center gap-1.5 px-3 py-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-white/15" /><span className="w-2.5 h-2.5 rounded-full bg-white/15" /><span className="w-2.5 h-2.5 rounded-full bg-lime/80" />
+                        <span className="ml-3 font-mono text-[10px] text-mute truncate">{project.id}.case-study</span>
+                      </div>
+                      <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-midnight-3">
+                        {img && <img src={thumbUrl(img)} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-[1.2s]" />}
+                      </div>
                     </div>
-                  )}
-                  {project.lessons && (
-                    <div className="bg-white/5 border border-white/5 rounded-md p-4 group-hover:border-white/10 transition-colors">
-                      <strong className="text-neonCyan font-mono text-xs uppercase block mb-2 tracking-wider flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Solution
-                      </strong>
-                      <p className="text-sm leading-relaxed">{project.lessons}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-              
-              <div className="flex flex-wrap gap-2 mt-auto pt-6 border-t border-white/10 z-10">
-                {project.techStack.map(tech => (
-                  <TechPill key={tech} tech={tech} />
-                ))}
-              </div>
-              
-              {project.caseStudy && onOpenCaseStudy && (
-                <div className="mt-6 z-10">
-                  <button 
-                    onClick={() => onOpenCaseStudy(project)}
-                    className="w-full py-3 bg-neonCyan/10 hover:bg-neonCyan/20 border border-neonCyan/20 text-neonCyan rounded-lg text-sm font-mono transition-colors flex justify-center items-center gap-2 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] cursor-pointer"
-                  >
-                    Read Engineering Case Study <ExternalLink size={16} />
+                    <span className="absolute -bottom-5 right-8 btn-lime px-5 py-3 text-sm opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+                      Read case study <ArrowUpRight size={16} />
+                    </span>
                   </button>
-                </div>
-              )}
-            </motion.div>
-          ))}
+                </motion.div>
+
+                {/* Copy */}
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 0.9, delay: 0.15 }}
+                  className={`lg:col-span-5 glass rounded-3xl p-6 md:p-8 ${flip ? 'lg:order-1' : ''}`}
+                >
+                  <div className="flex items-center gap-4 mb-5">
+                    <span className="font-mono text-lime text-sm">0{index + 1}</span>
+                    <span className="h-px flex-1 bg-white/10" />
+                    <span className="eyebrow">{project.date}</span>
+                  </div>
+                  <h3 className="font-display font-bold tracking-tight text-[1.8rem] md:text-[2.3rem] xl:text-[2.7rem] text-ink mb-5 leading-[1.05] [overflow-wrap:break-word]">{project.title}</h3>
+                  <p className="text-ink/75 leading-relaxed mb-6">{project.description}</p>
+
+                  {(project.challenges || project.lessons) && (
+                    <div className="grid gap-4 mb-6">
+                      {project.challenges && (
+                        <div className="border-l border-cobalt/60 pl-4">
+                          <p className="eyebrow !text-cobalt-soft mb-1">Challenge</p>
+                          <p className="text-sm text-ink/80 leading-relaxed">{project.challenges}</p>
+                        </div>
+                      )}
+                      {project.lessons && (
+                        <div className="border-l border-lime/70 pl-4">
+                          <p className="eyebrow !text-lime mb-1">Solution</p>
+                          <p className="text-sm text-ink/80 leading-relaxed">{project.lessons}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {project.techStack.map((t) => <TechPill key={t} tech={t} />)}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    {project.caseStudy && onOpenCaseStudy && (
+                      <button type="button" onClick={() => onOpenCaseStudy(project)} className="btn-lime px-5 py-3 text-sm cursor-pointer">
+                        Case study <ArrowUpRight size={16} />
+                      </button>
+                    )}
+                    <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn-ghost px-5 py-3 text-sm">
+                      <RepoIcon size={16} /> Source
+                    </a>
+                    {project.demoUrl && (
+                      <a href={project.demoUrl} target="_blank" rel="noreferrer" className="btn-ghost px-5 py-3 text-sm">
+                        <ExternalLink size={16} /> Live
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* View All Projects Button */}
-        <div className="mt-16 flex justify-center z-20 relative">
-          <button 
-            onClick={onOpenArchive}
-            className="group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-black/40 backdrop-blur-md border border-white/20 text-white font-mono uppercase tracking-widest text-sm hover:border-neonCyan hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all duration-300 rounded-lg overflow-hidden cursor-pointer"
-          >
-            <span className="relative z-10 group-hover:text-neonCyan transition-colors">View Full Project Archive</span>
-            <ExternalLink size={18} className="relative z-10 text-gray-400 group-hover:text-neonCyan transition-colors" />
-            
-            {/* Hover Scanline effect */}
-            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-neonCyan/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out"></div>
+        <div className="mt-28 flex justify-center">
+          <button onClick={onOpenArchive} className="group flex items-center gap-5 cursor-pointer">
+            <span className="w-16 h-16 rounded-full border border-white/15 flex items-center justify-center text-ink group-hover:bg-lime group-hover:text-midnight group-hover:border-lime transition-colors duration-300">
+              <Layers size={22} />
+            </span>
+            <span className="text-left">
+              <span className="block eyebrow mb-1">{projects.length} projects in total</span>
+              <span className="block font-display font-bold text-2xl md:text-3xl text-ink group-hover:text-lime transition-colors">Explore the full archive →</span>
+            </span>
           </button>
         </div>
       </div>

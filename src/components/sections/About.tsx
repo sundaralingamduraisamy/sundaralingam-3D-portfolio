@@ -1,134 +1,111 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { GraduationCap, X } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { SectionTitle } from '../ui/SectionTitle';
-import { TechPill } from '../ui/TechPill';
+import { Tilt3D } from '../ui/Tilt3D';
+import { StackBento } from '../ui/StackBento';
+import { thumbUrl } from '../3d/assets';
+
+const PHOTO = 'assets/profile/Sundaralingam D.png';
 
 export function About() {
+  const [zoom, setZoom] = useState(false);
+
   return (
-    <section id="about" className="py-12 md:py-16 relative">
-      <div className="container mx-auto px-6 md:px-12">
-        <SectionTitle title="About Me" subtitle="01. Introduction" />
+    <section id="about" className="py-20 md:py-28 relative">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-12">
+        <SectionTitle title="About" subtitle="01. Introduction" intro="Engineer first, designer of systems always — I care as much about reliability and architecture as I do about the model." />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-xl border border-white/10 bg-black/20 backdrop-blur-md shadow-xl p-8 md:p-10 text-gray-300 font-sans text-lg leading-relaxed space-y-6 z-20"
-          >
-            <p>
-              I am an AI Engineer and Software Developer focused on building intelligent, scalable, and production-ready software systems that transform complex data into practical business solutions. Currently pursuing a Bachelor of Technology in Computer Science & Business Systems at {profile.education.university}, I combine strong software engineering principles with modern Artificial Intelligence to develop applications that are reliable, efficient, and built for real-world use.
-            </p>
-            <p>
-              My primary expertise lies in designing and developing Retrieval-Augmented Generation (RAG) systems, Large Language Model (LLM) applications, AI agents, backend APIs, and intelligent automation platforms. I enjoy solving engineering challenges that require a combination of backend architecture, semantic search, machine learning, and user-focused product development.
-            </p>
-            <p>
-              Over the course of my internships and personal projects, I have built enterprise-grade AI solutions including automotive document intelligence systems, multi-agent AI workflows, intelligent information retrieval platforms, AI-powered fraud detection applications, and computer vision solutions. These projects have strengthened my understanding of scalable system design, API development, vector databases, prompt engineering, workflow orchestration, and deploying AI-powered applications from concept to production.
-            </p>
-            <p>
-              Beyond writing code, I enjoy understanding business problems and engineering solutions that deliver measurable value. I believe that successful AI products are not defined solely by advanced models but by thoughtful system architecture, reliability, scalability, and an exceptional user experience.
-            </p>
-            <p>
-              As I begin my professional career, my goal is to contribute to engineering teams building next-generation AI products, enterprise automation platforms, and intelligent software systems. I am committed to continuous learning, solving challenging technical problems, and delivering solutions that create meaningful impact through technology.
-            </p>
-
-          </motion.div>
-
-          <div className="flex flex-col gap-6 lg:sticky lg:top-32 h-fit z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Portrait */}
+          <div className="lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative rounded-xl overflow-hidden border border-neonCyan/20 bg-black/20 backdrop-blur-md shadow-[0_0_30px_rgba(6,182,212,0.1)] p-8 md:p-10"
+              initial={{ opacity: 0, rotateY: -20, y: 40 }} whileInView={{ opacity: 1, rotateY: 0, y: 0 }} viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} style={{ transformPerspective: 1200 }}
+              className="lg:sticky lg:top-28"
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-neonCyan via-blue-500 to-purple-600"></div>
-
-              <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-neonCyan/10 flex items-center justify-center text-neonCyan">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                  </div>
-                  <h3 className="text-white font-bold tracking-widest uppercase text-sm">Education</h3>
+              <Tilt3D max={12} onClick={() => setZoom(true)} className="group rounded-[28px] cursor-zoom-in aspect-[4/5] w-full max-w-[460px] mx-auto">
+                <div className="absolute inset-0 rounded-[28px] overflow-hidden bg-cobalt-deep">
+                  <img src={thumbUrl(PHOTO)} alt={profile.name}
+                    className="w-full h-full object-cover object-top grayscale contrast-125 mix-blend-luminosity opacity-90 group-hover:mix-blend-normal group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/10 to-transparent" />
+                  <div className="absolute inset-0 dot-grid opacity-40 mix-blend-overlay" />
                 </div>
-                <div className="text-neonCyan font-mono text-xs px-3 py-1 bg-neonCyan/10 rounded-full border border-neonCyan/20 whitespace-nowrap">
-                  Final Year (Class of {profile.education.graduationYear})
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-tight">
-                    {profile.education.degree}
-                  </h2>
-                  <p className="text-gray-400 font-mono text-sm leading-relaxed">
-                    {profile.education.university}
-                  </p>
-                </div>
-
-                <div className="bg-white/5 rounded-lg p-5 border border-white/10 relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-gradient-to-r from-neonCyan/0 via-neonCyan/5 to-neonCyan/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000"></div>
-
-                  <div className="flex justify-between items-end mb-3">
-                    <span className="text-gray-400 font-mono uppercase tracking-widest text-xs">Current CGPA</span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl font-bold text-neonCyan">{profile.education.cgpa.split(' ')[0]}</span>
-                      <span className="text-gray-500 font-mono text-sm">/ 10</span>
-                    </div>
-                  </div>
-
-                  {/* Progress bar */}
-                  <div className="w-full h-1.5 bg-black rounded-full overflow-hidden border border-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: '81.2%' }}
-                      transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
-                      className="h-full bg-gradient-to-r from-neonCyan to-blue-500"
-                    ></motion.div>
+                {/* floating labels pop out in 3D */}
+                <div className="absolute left-5 bottom-5 right-5 flex items-end justify-between" style={{ transform: 'translateZ(50px)' }}>
+                  <div>
+                    <p className="font-display font-bold text-2xl text-ink leading-none">{profile.name}</p>
+                    <p className="eyebrow mt-2 !text-cobalt-soft">{profile.title}</p>
                   </div>
                 </div>
-              </div>
-
-              {/* Decorative grids */}
-              <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjQiIGN5PSI0IiByPSIwLjUiIGZpbGw9InJnYmEoNiwgMTgyLCAyMTIsIDAuMykiLz4KPC9zdmc+')] opacity-50 pointer-events-none"></div>
-            </motion.div>
-
-            {/* NEW TECH STACK CARD */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="relative rounded-xl overflow-hidden border border-white/10 bg-black/60 backdrop-blur-xl shadow-2xl p-8 md:p-10"
-            >
-              {/* Subtle inner glow */}
-              <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-neonCyan/5 to-transparent pointer-events-none"></div>
-
-              <div className="flex items-center gap-3 mb-8 relative z-10">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+                <div className="absolute -top-4 -right-4 rotate-6 bg-lime text-midnight rounded-full px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-widest shadow-[0_15px_30px_-10px_rgba(198,255,26,0.6)]"
+                  style={{ transform: 'translateZ(70px) rotate(6deg)' }}>
+                  Hover · Click
                 </div>
-                <h3 className="text-white font-bold tracking-widest uppercase text-sm drop-shadow-md">Core Tech Stack</h3>
-              </div>
-
-              <div className="space-y-8 relative z-10">
-                {Object.entries(profile.skills).map(([category, skills]) => (
-                  <div key={category}>
-                    <div className="flex items-center gap-4 mb-4">
-                      <h4 className="text-sm font-bold font-sans text-white uppercase tracking-widest drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">{category}</h4>
-                      <div className="flex-grow h-[1px] bg-gradient-to-r from-white/20 to-transparent"></div>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      {skills.map(skill => <TechPill key={skill} tech={skill} />)}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              </Tilt3D>
             </motion.div>
           </div>
+
+          {/* Story */}
+          <div className="lg:col-span-7">
+            <div className="glass rounded-3xl p-7 md:p-10 mb-6">
+            <motion.p
+              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
+              className="font-display font-medium text-2xl md:text-[2.1rem] leading-[1.25] text-ink tracking-tight mb-8"
+            >
+              I build <span className="lime-mark text-midnight">production-ready AI</span> — RAG systems, LLM applications and
+              multi-agent workflows that turn messy enterprise data into <span className="text-cobalt-soft">practical business outcomes.</span>
+            </motion.p>
+
+            <div className="hairline mb-8" />
+            <div className="grid md:grid-cols-2 gap-x-10 gap-y-5 text-ink/75 leading-relaxed">
+              <p>Currently pursuing a B.Tech in Computer Science &amp; Business Systems at {profile.education.university}, I pair strong software engineering principles with modern AI.</p>
+              <p>Across internships and personal work I have shipped automotive document intelligence, multi-agent workflows, retrieval platforms, fraud detection and computer-vision systems.</p>
+              <p>Those projects sharpened my grip on scalable system design, APIs, vector databases, prompt engineering and taking AI from concept to production.</p>
+              <p>I believe great AI products are defined less by the model and more by thoughtful architecture, reliability and an exceptional user experience.</p>
+            </div>
+            </div>
+
+            {/* Education */}
+            <Tilt3D max={6} className="panel rounded-3xl p-7 md:p-8 mb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="flex items-start gap-4">
+                  <span className="w-11 h-11 rounded-full bg-cobalt/20 border border-cobalt/40 text-cobalt-soft flex items-center justify-center shrink-0"><GraduationCap size={20} /></span>
+                  <div>
+                    <p className="eyebrow mb-2">Education · Class of {profile.education.graduationYear}</p>
+                    <h3 className="font-display font-bold text-xl md:text-2xl text-ink leading-tight">{profile.education.degree}</h3>
+                    <p className="text-mute text-sm mt-1">{profile.education.university}</p>
+                  </div>
+                </div>
+                <div className="md:text-right shrink-0">
+                  <p className="display-xl text-5xl text-lime">{profile.education.cgpa.split(' ')[0]}</p>
+                  <p className="eyebrow mt-1">CGPA / 10</p>
+                </div>
+              </div>
+              <div className="mt-6 h-1 rounded-full bg-white/5 overflow-hidden">
+                <motion.div initial={{ width: 0 }} whileInView={{ width: '81.7%' }} viewport={{ once: true }} transition={{ duration: 1.6, delay: 0.3, ease: 'easeOut' }}
+                  className="h-full bg-gradient-to-r from-cobalt to-lime" />
+              </div>
+            </Tilt3D>
+
+          </div>
         </div>
+
+        <StackBento />
       </div>
+
+      <AnimatePresence>
+        {zoom && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoom(false)}
+            className="fixed inset-0 z-[100] bg-midnight/95 backdrop-blur-xl flex items-center justify-center p-6 cursor-zoom-out">
+            <button aria-label="Close" className="absolute top-6 right-6 w-11 h-11 rounded-full border border-white/15 flex items-center justify-center text-ink hover:bg-lime hover:text-midnight"><X size={20} /></button>
+            <motion.img initial={{ scale: 0.85, rotateY: -30 }} animate={{ scale: 1, rotateY: 0 }} exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: 'spring', damping: 20, stiffness: 120 }}
+              src={PHOTO} alt={profile.name} className="max-h-[85vh] max-w-full rounded-2xl border border-cobalt/40 shadow-[0_0_80px_rgba(47,91,255,0.35)]" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

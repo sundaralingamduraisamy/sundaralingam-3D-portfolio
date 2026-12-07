@@ -9,6 +9,7 @@ import { Experience } from './components/sections/Experience';
 import { Projects } from './components/sections/Projects';
 import { Certificates } from './components/sections/Certificates';
 import { Contact } from './components/sections/Contact';
+import { Marquee } from './components/ui/Marquee';
 import { Scene } from './components/3d/Scene';
 import { AllProjects } from './components/pages/AllProjects';
 import { ProjectCaseStudy } from './components/pages/ProjectCaseStudy';
@@ -28,16 +29,13 @@ function MainLayout({
     <>
       <Preloader />
       {/* Navbar sits on top of everything */}
-      <div className="fixed top-0 left-0 w-full z-50 pointer-events-none">
-        <div className="pointer-events-auto">
-          <Navbar />
-        </div>
-      </div>
+      <Navbar />
       
       {/* 3D Scene handles the scrollable HTML content */}
       <Scene>
         <main className="w-full relative">
           <Hero />
+          <Marquee />
           <About />
           <Experience onOpenCertificate={onOpenMedia} />
           <Projects onOpenArchive={onOpenArchive} onOpenCaseStudy={onOpenCaseStudy} />

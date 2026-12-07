@@ -1,9 +1,8 @@
 import { Suspense, useEffect, useState, useRef, useCallback } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { ScrollControls, Scroll, useScroll } from '@react-three/drei';
-import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import { CameraRig } from './CameraRig';
-import { AIVisualization } from './AIVisualization';
+import { DataTerrain } from './DataTerrain';
 
 // Intercepts custom events to natively scroll the 3D scroll container
 function ScrollToAnchor() {
@@ -99,10 +98,13 @@ function HtmlOverlay({ children, onHeightChange }: { children: React.ReactNode, 
     // Initial updates to catch lazy loading or slow rendering elements
     setTimeout(updatePages, 100);
     setTimeout(updatePages, 1000);
+    document.fonts?.ready.then(updatePages);
+    window.addEventListener('load', updatePages);
 
     return () => {
       resizeObserver.disconnect();
       window.removeEventListener('resize', updatePages);
+      window.removeEventListener('load', updatePages);
     };
   }, [onHeightChange]);
 
@@ -117,40 +119,12 @@ export function Scene({ children, pages: defaultPages = 18 }: { children: React.
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [dynamicPages, setDynamicPages] = useState(defaultPages);
-  const pagesLockedRef = useRef(false);
 
+  // Track content height continuously so the end of the page is always reachable
+  // (fonts / images that finish loading late can grow the page). ScrollPreserver
+  // keeps the reader's position when the page count changes.
   const handleHeightChange = useCallback((newPages: number) => {
-    // Once locked, ignore content-driven height changes (e.g. certificate filtering).
-    // This prevents ScrollControls from re-rendering and resetting scroll to top.
-    if (pagesLockedRef.current) return;
-
-    setDynamicPages(prev => {
-      if (Math.abs(prev - newPages) > 0.02) {
-        return Number(newPages.toFixed(2));
-      }
-      return prev;
-    });
-  }, []);
-
-  // Lock pages after the initial render settles (2 seconds)
-  useEffect(() => {
-    const lockTimer = setTimeout(() => {
-      pagesLockedRef.current = true;
-    }, 2000);
-    return () => clearTimeout(lockTimer);
-  }, []);
-
-  // On window resize, temporarily unlock to allow recalculation, then re-lock
-  useEffect(() => {
-    const handleResize = () => {
-      pagesLockedRef.current = false;
-      // Allow ResizeObserver to fire and recalculate, then re-lock
-      setTimeout(() => {
-        pagesLockedRef.current = true;
-      }, 500);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    setDynamicPages(prev => (Math.abs(prev - newPages) > 0.02 ? Number(newPages.toFixed(2)) : prev));
   }, []);
 
   useEffect(() => {
@@ -173,22 +147,16 @@ export function Scene({ children, pages: defaultPages = 18 }: { children: React.
   }, []);
 
   return (
-    <div className="fixed inset-0 w-full h-full z-0 bg-[#050505]">
+    <div className="fixed inset-0 w-full h-full z-0 bg-midnight">
       <Canvas
         shadows
-        gl={{ antialias: false, powerPreference: "high-performance" }}
+        gl={{ antialias: false, powerPreference: "high-performance", stencil: false, depth: false }}
         dpr={1}
         camera={{ position: [0, 5, 12], fov: 45 }}
       >
-        <color attach="background" args={['#050505']} />
+        <color attach="background" args={['#05060a']} />
         
         <Suspense fallback={null}>
-          {/* Lighting for Multi-Section 3D Vignettes */}
-          <ambientLight intensity={0.25} />
-          <directionalLight position={[10, 10, 5]} intensity={1.5} color="#06b6d4" />
-          <directionalLight position={[-10, -20, -5]} intensity={1} color="#3b82f6" />
-          <directionalLight position={[5, -40, 5]} intensity={0.8} color="#8b5cf6" />
-          
           {/* Use dynamicPages instead of the hardcoded defaultPages */}
           <ScrollControls pages={dynamicPages} damping={0.25}>
             <ScrollToAnchor />
@@ -196,7 +164,7 @@ export function Scene({ children, pages: defaultPages = 18 }: { children: React.
             
             {/* The 3D Environment */}
             <CameraRig reducedMotion={reducedMotion} />
-            <AIVisualization reducedMotion={reducedMotion} />
+            <DataTerrain dense={!isMobile} />
 
             {/* The 2D DOM Overlay mapped to scroll */}
             <Scroll html style={{ width: '100%', height: '100%' }}>
@@ -206,18 +174,7 @@ export function Scene({ children, pages: defaultPages = 18 }: { children: React.
             </Scroll>
           </ScrollControls>
 
-          {/* Post Processing: Heavily optimized for performance */}
-          {!isMobile && (
-            <EffectComposer multisampling={0}>
-              <Bloom 
-                luminanceThreshold={0.5} 
-                luminanceSmoothing={0.9} 
-                intensity={1.5} 
-                mipmapBlur 
-                resolutionScale={0.25} 
-              />
-            </EffectComposer>
-          )}
+
         </Suspense>
       </Canvas>
     </div>

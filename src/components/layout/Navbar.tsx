@@ -1,126 +1,82 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const navLinks = [
-  { name: 'Home', href: '#hero' },
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Certificates', href: '#certificates' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', id: 'about' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Work', id: 'projects' },
+  { name: 'Credentials', id: 'certificates' },
+  { name: 'Contact', id: 'contact' },
 ];
 
+const RESUME = 'assets/resume/Sundaralingam_D_Resume.pdf';
+const go = (id: string) => window.dispatchEvent(new CustomEvent('scrollToId', { detail: id }));
+
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
+  const [time, setTime] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const tick = () => setTime(new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata', hour12: false }));
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const click = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
-    setIsOpen(false); // Close mobile menu if open
-    
-    // Extract ID without the #
-    const id = targetId.replace('#', '');
-    window.dispatchEvent(new CustomEvent('scrollToId', { detail: id }));
+    setOpen(false);
+    go(id);
   };
 
   return (
-    <nav
-      className={twMerge(
-        clsx(
-          'fixed top-0 left-0 w-full z-50 transition-all duration-300',
-          scrolled ? 'bg-black/80 backdrop-blur-md border-b border-white/10 py-4' : 'bg-transparent py-6'
-        )
-      )}
-    >
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-        <a 
-          href="#hero" 
-          onClick={(e) => handleNavClick(e, '#hero')}
-          className="text-lg md:text-xl font-bold font-sans tracking-tighter text-white cursor-pointer flex items-center px-6 py-2.5 bg-black/20 backdrop-blur-md border border-white/10 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.1)] hover:border-neonCyan/30 hover:shadow-[0_0_20px_rgba(6,182,212,0.3)] transition-all"
-        >
-          SUNDARALINGAM<span className="text-neonCyan mx-1">.</span>D
+    <nav className="fixed top-0 left-0 w-full z-50 px-4 md:px-8 pt-4">
+      <div className="mx-auto max-w-[1400px] flex items-center justify-between gap-4 rounded-full border border-white/[0.07] bg-midnight/60 backdrop-blur-xl pl-3 pr-2 py-2 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.9)]">
+        <a href="#hero" onClick={(e) => click(e, 'top')} className="flex items-center gap-3 group">
+          <span className="w-9 h-9 rounded-full bg-lime text-midnight font-display font-extrabold text-sm flex items-center justify-center group-hover:rotate-[360deg] transition-transform duration-700">SD</span>
+          <span className="hidden sm:flex flex-col leading-none">
+            <span className="font-display font-bold text-sm tracking-tight text-ink">Sundaralingam D</span>
+            <span className="font-mono text-[10px] text-mute mt-1">AI Engineer · {time} IST</span>
+          </span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center p-1.5 bg-black/20 backdrop-blur-md border border-white/10 rounded-full shadow-[0_0_20px_rgba(6,182,212,0.1)] relative">
-          {navLinks.map((link, index) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="relative px-5 py-2.5 rounded-full text-xs font-bold text-gray-300 hover:text-neonCyan transition-colors uppercase tracking-widest z-10"
-            >
-              {hoveredIndex === index && (
-                <motion.div
-                  layoutId="nav-hover"
-                  className="absolute inset-0 bg-neonCyan/10 rounded-full border border-neonCyan/20 -z-10"
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                />
-              )}
-              {link.name}
+        <div className="hidden md:flex items-center gap-1">
+          {navLinks.map((l, i) => (
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => click(e, l.id)}
+              className="group relative px-4 py-2 rounded-full text-sm text-ink/75 hover:text-ink transition-colors">
+              <span className="font-mono text-[10px] text-cobalt-soft mr-1.5 align-top">0{i + 1}</span>
+              {l.name}
+              <span className="absolute left-4 right-4 bottom-1 h-px bg-lime scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
             </a>
           ))}
-          <div className="w-px h-6 bg-white/20 mx-2"></div>
-          <a
-            href="/assets/resume/Sundaralingam_D_Resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="px-6 py-2 ml-1 mr-1 bg-neonCyan/10 border border-neonCyan/50 text-neonCyan hover:bg-neonCyan hover:text-black hover:shadow-[0_0_15px_rgba(6,182,212,0.5)] transition-all rounded-full text-xs font-bold uppercase tracking-widest cursor-pointer flex items-center justify-center"
-          >
-            Resume
-          </a>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-white cursor-pointer"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <a href={RESUME} target="_blank" rel="noreferrer" className="btn-lime px-5 py-2.5 text-sm">
+            Résumé <ArrowUpRight size={16} />
+          </a>
+          <button aria-label="Menu" onClick={() => setOpen(!open)} className="md:hidden w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-ink">
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Nav */}
-      <div
-        className={clsx(
-          'md:hidden fixed inset-0 bg-black/95 backdrop-blur-lg transition-transform duration-300 flex flex-col items-center justify-center gap-8 -z-10',
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        )}
-      >
-        {navLinks.map((link) => (
-          <a
-            key={link.name}
-            href={link.href}
-            onClick={(e) => handleNavClick(e, link.href)}
-            className="text-2xl font-medium text-white hover:text-neonCyan transition-colors uppercase tracking-widest"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+            className="md:hidden mt-3 rounded-3xl border border-white/10 bg-midnight/95 backdrop-blur-xl p-6 flex flex-col gap-1"
           >
-            {link.name}
-          </a>
-        ))}
-        <a
-          href="/assets/resume/Sundaralingam_D_Resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => setIsOpen(false)}
-          className="px-8 py-3 border border-neonCyan text-neonCyan rounded-sm text-xl uppercase tracking-widest mt-4 cursor-pointer text-center"
-        >
-          Resume
-        </a>
-      </div>
+            {navLinks.map((l, i) => (
+              <a key={l.id} href={`#${l.id}`} onClick={(e) => click(e, l.id)} className="flex items-baseline gap-3 py-3 border-b border-white/5 last:border-0">
+                <span className="font-mono text-xs text-cobalt-soft">0{i + 1}</span>
+                <span className="font-display font-bold text-3xl text-ink">{l.name}</span>
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

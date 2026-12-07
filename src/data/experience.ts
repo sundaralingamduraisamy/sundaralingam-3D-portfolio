@@ -2,7 +2,8 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
-  location: string;
+  /** Omitted when the source document doesn't state one */
+  location?: string;
   date: string;
   logo: string;
   overview: string;
@@ -16,6 +17,32 @@ export interface Experience {
 }
 
 export const experiences: Experience[] = [
+  {
+    // Source: Internship Experience Letter, Aristotle Intelligence, dated 18 Nov 2026
+    id: 'aristotle',
+    role: 'AI Engineer – Intern',
+    company: 'Aristotle Intelligence',
+    date: 'Sep 2025 – Oct 2026',
+    logo: 'assets/companies/aristotle intelligence logo.png',
+    overview: 'Core contributor to proofs of concept for automobile and Software Engineering Operational Efficiency initiatives — turning early ideas into working, demonstrable solutions.',
+    majorProjects: [
+      'Automobile AI Proofs of Concept',
+      'SE Operational Efficiency',
+      'Knowledge Graph Systems',
+      'Agentic AI Workflows'
+    ],
+    architecture: 'Worked hands-on with Knowledge Graphs and Agentic AI systems, designing and building multi-step, agent-driven workflows. Built end-to-end full-stack applications and deployed them to the cloud, using AI toolkits to speed up development without compromising quality.',
+    metrics: [
+      'Core contributor to several proofs of concept across two initiatives',
+      'Turned early ideas into working, demonstrable solutions',
+      'Shipped end-to-end full-stack apps deployed to the cloud',
+      'Designed multi-step, agent-driven systems on Knowledge Graphs'
+    ],
+    businessImpact: 'Took ownership of work and saw it through, growing into a capable AI engineer over 13 months. Recommended by the Cofounder/CTO "without reservation" for AI engineering and full-stack roles.',
+    technologies: ['Agentic AI', 'Knowledge Graphs', 'Multi-Agent Workflows', 'Full-Stack', 'Cloud Deployment', 'AI Toolkits'],
+    skillsDeveloped: ['Ownership', 'Rapid Learning', 'Agent Design', 'Full-Stack Delivery'],
+    certificate: 'assets/certificates/internship/aristotle intelligence experience letter.jpg'
+  },
   {
     id: 'centillion',
     role: 'AI Engineering Intern',
